@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Intersection Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Traffic Pattern Simulation: Delayed Reaction</h1>
+        <div class="controls">
+            <button id="toggle-mode">Show With Solution</button>
+        </div>
+        <div id="intersection-container">
+            <svg id="intersection-svg" width="1280" height="717"></svg>
+        </div>
+        <div class="metrics" id="metrics-area">
+            <h2>Metrics</h2>
+            <div>Vehicles cleared per green cycle: <span id="vehicles-cleared">-</span></div>
+            <div>Average wait time per vehicle: <span id="avg-wait">-</span> s</div>
+            <div>Total time to clear queue: <span id="total-clear">-</span> s</div>
+        </div>
+        <div id="recommendation" class="recommendation">
+            <span><b> Recommendation:</b> Stagger vehicle entry at green lights to reduce traffic waves and improve flow.</span>
+            <span id="info-icon" title="Click for more info"> ℹ️</span>
+        </div>
+        <div id="info-box" class="info-box" style="display:none;">
+            <b>Why does this help?</b><br>
+            When drivers react slowly to green lights, a wave forms and fewer vehicles get through. If vehicles are coordinated (by AI/ML or smart signals), the wave is reduced and more vehicles clear the intersection, reducing congestion.
+        </div>
+    </div>
+  
+    <div class="container">
+        <h1>Problem 2: More Intersections = More Discoordination</h1>
+        <div class="problem-desc">
+            Each intersection adds delay due to decision-making.<br>
+            <b> Solution:</b> Use graph models + algorithms to route traffic through optimal junctions.
+        </div>
+        <div class="route-controls">
+            <div class="route-select">
+                <label for="source-select">Source:</label>
+                <select id="source-select">
+                    <option value="A">Intersection A</option>
+                    <option value="B">Intersection B</option>
+                    <option value="C">Intersection C</option>
+                    <option value="D">Intersection D</option>
+                    <option value="E">Intersection E</option>
+                    <option value="F">Intersection F</option>
+                    <option value="G">Intersection G</option>
+                    <option value="H">Intersection H</option>
+                </select>
+            </div>
+            <div class="route-select">
+                <label for="dest-select">Destination:</label>
+                <select id="dest-select">
+                    <option value="F">Intersection F</option>
+                    <option value="G">Intersection G</option>
+                    <option value="H">Intersection H</option>
+                    <option value="A">Intersection A</option>
+                    <option value="B">Intersection B</option>
+                    <option value="C">Intersection C</option>
+                    <option value="D">Intersection D</option>
+                    <option value="E">Intersection E</option>
+                </select>
+            </div>
+            <div class="route-select">
+                <label for="vehicle-type">Vehicle Type:</label>
+                <select id="vehicle-type">
+                    <option value="car">Car</option>
+                    <option value="bus">Bus</option>
+                </select>
+            </div>
+            <button id="start-simulation">Start Simulation</button>
+        </div>
+        <div class="controls">
+            <button id="toggle-mode-net">Show With Solution Routing</button>
+        </div>
+        <div id="network-container">
+            <svg id="network-svg" width="900" height="400"></svg>
+        </div>
+        <div class="comparison-metrics">
+            <div class="metrics" id="metrics-area-net">
+                <h2>Normal Route Metrics</h2>
+                <div>Total travel time: <span id="net-travel-time">-</span> s</div>
+                <div>Number of stops: <span id="net-stops">-</span></div>
+                <div>Average delay per vehicle: <span id="net-delay">-</span> s</div>
+                <div>Traffic intensity: <span id="net-traffic">-</span></div>
+            </div>
+            <div class="metrics" id="metrics-area-opt">
+                <h2>Optimized Route Metrics</h2>
+                <div>Total travel time: <span id="opt-travel-time">-</span> s</div>
+                <div>Number of stops: <span id="opt-stops">-</span></div>
+                <div>Average delay per vehicle: <span id="opt-delay">-</span> s</div>
+                <div>Traffic intensity: <span id="opt-traffic">-</span></div>
+            </div>
+        </div>
+        <div id="recommendation-net" class="recommendation">
+            <span><b> Recommendation:</b> Route vehicles through optimal junctions to minimize delay and discoordination.</span>
+            <span id="info-icon-net" title="Click for more info"> ℹ️</span>
+        </div>
+        <div id="info-box-net" class="info-box" style="display:none;">
+            <b>Why does this help?</b><br>
+            When vehicles pass through many intersections, each stop adds delay. AI/ML can use graph algorithms to find the best route, reducing stops and total travel time.
+        </div>
+    </div>
+    <script src="intersection_compare_sim.js"></script>
+    <script src="intersection_network_sim.js"></script>
+    <script>
+       
+        document.addEventListener('DOMContentLoaded', function() {
+          
+            if (typeof simulate === 'function') {
+                simulate('before');
+            }
+            
+           
+            if (typeof simulateNetwork === 'function') {
+                simulateNetwork();
+            }
+        });
+    </script>
+</body>
+</html> 
